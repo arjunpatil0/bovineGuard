@@ -1,0 +1,2 @@
+frame,timestamp_sec,cow_id,smoothed_score,event
+477,7.95,8,0.786,HIGH_RISK_ALERT

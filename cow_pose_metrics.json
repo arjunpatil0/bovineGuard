@@ -1,0 +1,38 @@
+{
+  "trained_at": "2026-06-15T05:14:43.726081",
+  "model": "yolov8n-pose",
+  "dataset": {
+    "train_images": 139,
+    "val_images": 42,
+    "keypoints": 12,
+    "classes": 1,
+    "class_name": "Cow"
+  },
+  "keypoint_names": [
+    "Nose",
+    "Right-Eye",
+    "Left-Eye",
+    "Neck",
+    "Left-Front-Hoof",
+    "Right-Front-Hoof",
+    "Left-Back-Hoof",
+    "Right-Back-Hoof",
+    "Backbone",
+    "Tail-Root",
+    "Backpose-Center",
+    "Stomach"
+  ],
+  "training": {
+    "epochs": 150,
+    "imgsz": 640,
+    "batch": 16,
+    "optimizer": "AdamW",
+    "patience": 40
+  },
+  "validation_metrics": {
+    "box_map50": 0.9750879120879119,
+    "box_map50_95": 0.712165645252119,
+    "pose_map50": 0.9059033695349485,
+    "pose_map50_95": 0.5797931461531166
+  }
+}

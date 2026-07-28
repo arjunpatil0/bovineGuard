@@ -1,0 +1,22 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Data
+data/
+
+# Outputs
+outputs/
+freeze/
+logs/
+
+# ROS
+build/
+install/
+log/
+
+# macOS
+.DS_Store
+

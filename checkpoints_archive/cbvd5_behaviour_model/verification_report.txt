@@ -1,0 +1,65 @@
+======================================================================
+BOVINE GUARD — CBVD-5 Behaviour Model Verification Report
+======================================================================
+
+Model Artifact : outputs_efficientnet/phase2_best.keras
+Architecture   : EfficientNetB0 (ImageNet pretrained)
+Task           : 5-class behaviour classification
+Classes        : drinking_water, foraging, lying_down, rumination, stand
+Input Size     : 224 × 224
+
+──────────────────────────────────────────────────────────────────────
+PHASE 1 TRAINING SUMMARY (Head Only, Frozen Backbone)
+──────────────────────────────────────────────────────────────────────
+  Final train accuracy : 0.8174
+  Final val accuracy   : 0.9074
+  Final train loss     : 0.4419
+  Final val loss       : 0.2708
+  Epochs run           : 20
+
+  Reported metrics (metrics_phase1.json):
+    Test accuracy      : N/A
+    Macro F1           : 0.9121301781608434
+
+──────────────────────────────────────────────────────────────────────
+PHASE 2 TRAINING SUMMARY (Fine-Tune, Top Layers Unfrozen)
+──────────────────────────────────────────────────────────────────────
+  Final train accuracy : 0.9579
+  Final val accuracy   : 0.9509
+  Final train loss     : 0.1185
+  Final val loss       : 0.1268
+  Epochs run           : 40
+
+  Reported metrics (metrics_phase2.json):
+    Test accuracy      : N/A
+    Macro F1           : 0.9558594440808188
+
+──────────────────────────────────────────────────────────────────────
+OVERFITTING ANALYSIS — PHASE 1
+──────────────────────────────────────────────────────────────────────
+  • No major overfitting patterns detected.
+
+──────────────────────────────────────────────────────────────────────
+OVERFITTING ANALYSIS — PHASE 2
+──────────────────────────────────────────────────────────────────────
+  • No major overfitting patterns detected.
+
+──────────────────────────────────────────────────────────────────────
+DATASET LEAKAGE RISK NOTE
+──────────────────────────────────────────────────────────────────────
+  The old CBVD-5 model used dataset_v4_1/ for training.
+  That dataset is 5-class behaviour (NOT distress).
+  The NEW distress classifier will be trained on a fresh
+  video-level split from raw_videos/ — no leakage risk.
+  Run 02_archive_model.py to preserve this model before
+  any further changes.
+
+──────────────────────────────────────────────────────────────────────
+CONCLUSION
+──────────────────────────────────────────────────────────────────────
+  This model is PRESERVED as a baseline behaviour classifier.
+  It will NOT be fine-tuned for distress — a new model will
+  be trained from scratch with ImageNet weights on the new
+  binary distress dataset.
+
+======================================================================

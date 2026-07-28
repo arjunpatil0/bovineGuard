@@ -1,0 +1,35 @@
+# BovineGuard custom ByteTrack config
+# Tuned for dense herds with 20+ cows — stability-first
+
+tracker_type: bytetrack
+
+# ── Detection thresholds ────────────────────────────────────────────────────
+# track_high_thresh: must match or be just below your YOLO det-conf (0.35).
+#   Detections above this go directly into the "confirmed" pool.
+track_high_thresh: 0.35
+
+# track_low_thresh: second-association pass.
+#   Detections between low and high thresholds are used to re-link *lost*
+#   tracks only — they never start a new track.  Keeps fragmented partial
+#   detections from spawning ghost IDs.
+track_low_thresh: 0.10
+
+# new_track_thresh: minimum confidence to START a brand-new track.
+#   Slightly higher than track_high_thresh to prevent shadow/noise detections
+#   from becoming new IDs.
+new_track_thresh: 0.45
+
+# ── Track lifetime ──────────────────────────────────────────────────────────
+# 180 frames ≈ 6 s at 30 fps.
+# Cows in a dense herd can be fully occluded for several seconds;
+# keeping the track buffer long prevents them being re-assigned a new ID
+# when they re-emerge.
+track_buffer: 180
+
+# ── Hungarian matching ──────────────────────────────────────────────────────
+# match_thresh controls how aggressively ByteTrack links a new detection to
+# an existing track via IoU.  0.85 is a good balance: strict enough to avoid
+# swapping IDs between adjacent cows, loose enough to handle box-size jitter.
+match_thresh: 0.85
+
+fuse_score: True
