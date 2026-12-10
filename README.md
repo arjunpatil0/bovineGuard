@@ -93,7 +93,7 @@ On the demo clip the system kept one cow on a single stable ID for 570 frames, a
 Requires Python 3.10+. A GPU is optional (the full pipeline runs at roughly 3–8 FPS on a laptop CPU).
 
 ```bash
-git clone https://github.com/<owner>/bovineGuard.git
+git clone https://github.com/uh-bhinav/bovineGuard.git
 cd bovineGuard
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
