@@ -6,6 +6,7 @@ import html
 import json
 import os
 from pathlib import Path
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def rel(base: Path, target: Path) -> str:
@@ -14,8 +15,8 @@ def rel(base: Path, target: Path) -> str:
 
 def parse_args():
     p = argparse.ArgumentParser()
-    p.add_argument("--outputs-dir", default="/Users/abhinavgurkar/bovineguard/outputs")
-    p.add_argument("--out-html", default="/Users/abhinavgurkar/bovineguard/outputs/dashboard.html")
+    p.add_argument("--outputs-dir", default=os.path.join(ROOT, "outputs"))
+    p.add_argument("--out-html", default=os.path.join(ROOT, "outputs/dashboard.html"))
     return p.parse_args()
 
 

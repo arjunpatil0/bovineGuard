@@ -4,6 +4,7 @@ import argparse
 import os
 import subprocess
 import sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def run(cmd):
@@ -17,8 +18,8 @@ def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("--clip", required=True, help="Absolute path to input clip")
     p.add_argument("--name", default="demo", help="Artifact prefix name")
-    p.add_argument("--reid-checkpoint", default="/Users/abhinavgurkar/bovineguard/models/reid_best.pth")
-    p.add_argument("--out-dir", default="/Users/abhinavgurkar/bovineguard/outputs")
+    p.add_argument("--reid-checkpoint", default=os.path.join(ROOT, "models/reid_best.pth"))
+    p.add_argument("--out-dir", default=os.path.join(ROOT, "outputs"))
     p.add_argument("--frame-step", type=int, default=2)
     p.add_argument("--max-frames", type=int, default=0)
     p.add_argument("--start-sec", type=float, default=15.0, help="Evidence window start")
@@ -41,7 +42,7 @@ def main():
 
     run([
         sys.executable,
-        "/Users/abhinavgurkar/bovineguard/scripts/track.py",
+        os.path.join(ROOT, "scripts/track.py"),
         "--source", a.clip,
         "--conf", "0.4",
         "--frame-step", str(a.frame_step),
@@ -52,7 +53,7 @@ def main():
 
     run([
         sys.executable,
-        "/Users/abhinavgurkar/bovineguard/scripts/pipeline.py",
+        os.path.join(ROOT, "scripts/pipeline.py"),
         "--source", a.clip,
         "--reid-checkpoint", a.reid_checkpoint,
         "--save-video", reid_video,
@@ -69,7 +70,7 @@ def main():
 
     run([
         sys.executable,
-        "/Users/abhinavgurkar/bovineguard/scripts/side_by_side.py",
+        os.path.join(ROOT, "scripts/side_by_side.py"),
         "--left", base_video,
         "--right", reid_video,
         "--out", compare_video,
@@ -80,7 +81,7 @@ def main():
 
     run([
         sys.executable,
-        "/Users/abhinavgurkar/bovineguard/scripts/evidence_sheet.py",
+        os.path.join(ROOT, "scripts/evidence_sheet.py"),
         "--baseline-video", base_video,
         "--reid-video", reid_video,
         "--baseline-csv", base_csv,

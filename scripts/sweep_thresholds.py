@@ -14,6 +14,7 @@ import os
 import subprocess
 import sys
 from typing import Dict, List
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def run_cmd(cmd: List[str]) -> None:
@@ -70,7 +71,7 @@ def main() -> None:
 
         pipeline_cmd = [
             sys.executable,
-            "/Users/abhinavgurkar/bovineguard/scripts/pipeline.py",
+            os.path.join(ROOT, "scripts/pipeline.py"),
             "--source", args.source,
             "--reid-checkpoint", args.reid_checkpoint,
             "--save-video", run_video,
@@ -87,7 +88,7 @@ def main() -> None:
 
         eval_cmd = [
             sys.executable,
-            "/Users/abhinavgurkar/bovineguard/scripts/evaluate.py",
+            os.path.join(ROOT, "scripts/evaluate.py"),
             "--baseline-csv", args.baseline_csv,
             "--reid-csv", run_csv,
             "--long-track-thresh", str(args.long_track_thresh),

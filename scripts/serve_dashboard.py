@@ -4,11 +4,12 @@ import argparse
 import http.server
 import os
 import socketserver
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def parse_args():
     p = argparse.ArgumentParser()
-    p.add_argument("--dir", default="/Users/abhinavgurkar/bovineguard/outputs")
+    p.add_argument("--dir", default=os.path.join(ROOT, "outputs"))
     p.add_argument("--port", type=int, default=8000)
     return p.parse_args()
 

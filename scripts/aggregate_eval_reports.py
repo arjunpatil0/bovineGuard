@@ -5,12 +5,13 @@ import csv
 import glob
 import json
 import os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def parse_args():
     p = argparse.ArgumentParser()
-    p.add_argument("--pattern", default="/Users/abhinavgurkar/bovineguard/outputs/clip_*_eval.json")
-    p.add_argument("--out", default="/Users/abhinavgurkar/bovineguard/outputs/overall_eval_summary.csv")
+    p.add_argument("--pattern", default=os.path.join(ROOT, "outputs/clip_*_eval.json"))
+    p.add_argument("--out", default=os.path.join(ROOT, "outputs/overall_eval_summary.csv"))
     return p.parse_args()
 
 

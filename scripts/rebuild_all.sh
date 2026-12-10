@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # rebuild_all.sh  — regenerate every comparison video, evidence sheet, and dashboard
-# Run from /Users/abhinavgurkar/bovineguard
+# Run from anywhere; resolves to the repo root
 # Usage: bash scripts/rebuild_all.sh
 
 set -e
-cd /Users/abhinavgurkar/bovineguard
+cd "$(dirname "$0")/.."
 
 CLIPS=("02" "03" "04")
 
