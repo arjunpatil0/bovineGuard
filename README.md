@@ -19,6 +19,27 @@ BovineGuard follows *individual* cows through a herd, classifies what each one i
 
 ---
 
+## Working demo
+
+Click a preview to play the full 10-second clip (GitHub opens a video player). Both show output of the distress scoring step (`scripts/distress/10_temporal_scoring.py`) on real barn footage: the HUD shows the frame counter and cow count, and each detection carries its stable ID and smoothed distress score.
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="docs/assets/posture_demo.mp4"><img src="docs/assets/posture_demo_poster.jpg" width="360" alt="Posture demo: cow flagged ID 1 DISTRESS 0.82"></a><br>
+      <sub><b>Posture demo</b>: cow tracked as <code>ID 1</code> and flagged <code>DISTRESS (0.82)</code></sub>
+    </td>
+    <td align="center">
+      <a href="docs/assets/alert_demo.mp4"><img src="docs/assets/alert_demo_poster.jpg" width="360" alt="Alert demo: red alert box on a cow"></a><br>
+      <sub><b>Alert demo</b>: score builds up, then the red alert box fires</sub>
+    </td>
+  </tr>
+</table>
+
+Full-resolution originals: [`outputs_distress/`](outputs_distress/). To run the interactive dashboard on your own video, see [Quick start](#quick-start).
+
+---
+
 ## The problem
 
 Standard multi-object trackers lose a cow's identity the moment two animals overlap, and the cow comes back with a new ID. Any "this cow has looked unwell for the last 30 seconds" logic built on top of that breaks. BovineGuard adds an identity layer so welfare reasoning stays attached to the right animal.
